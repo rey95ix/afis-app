@@ -1,31 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../theme_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../core/theme/theme_provider.dart';
 
-class PerfilTab extends StatelessWidget {
+class PerfilTab extends ConsumerWidget {
   const PerfilTab({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeMode = ref.watch(themeModeProvider);
+    final isDarkMode = themeMode == ThemeMode.dark;
+
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text('Pantalla de Perfil'),
+          const Text('Perfil'),
           const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text('Modo Oscuro'),
-              Switch(
-                value: themeProvider.isDarkMode,
-                onChanged: (value) {
-                  themeProvider.toggleTheme(value);
-                },
-              ),
-            ],
+          SwitchListTile(
+            title: const Text('Modo Oscuro'),
+            value: isDarkMode,
+            onChanged: (value) {
+              ref.read(themeModeProvider.notifier).state = value
+                  ? ThemeMode.dark
+                  : ThemeMode.light;
+            },
           ),
         ],
       ),

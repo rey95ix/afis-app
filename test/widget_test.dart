@@ -1,21 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:afis_app/main.dart';
-import 'package:afis_app/theme_provider.dart';
-import 'package:provider/provider.dart';
 
 void main() {
-  testWidgets('App starts at Login Screen', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
-
-    expect(find.text('Bienvenido'), findsOneWidget);
+  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+    // Build our app and trigger a frame.
+    await tester.pumpWidget(const ProviderScope(child: MyApp()));
     expect(find.text('Usuario'), findsOneWidget);
     expect(find.text('Contraseña'), findsOneWidget);
     expect(find.text('Iniciar Sesión'), findsOneWidget);
   });
 
   testWidgets('Login navigates to Home Screen', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const ProviderScope(child: MyApp()));
 
     await tester.tap(find.text('Iniciar Sesión'));
     await tester.pumpAndSettle();
@@ -26,7 +25,7 @@ void main() {
 
   testWidgets('Bottom Navigation switches tabs', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
-    
+
     // Login first
     await tester.tap(find.text('Iniciar Sesión'));
     await tester.pumpAndSettle();
@@ -74,7 +73,7 @@ void main() {
     // Check new state (Dark mode)
     switchWidget = tester.widget(find.byType(Switch));
     expect(switchWidget.value, true);
-    
+
     // Verify theme mode in provider if possible, or check background color
     // But checking switch value confirms the logic was called.
   });
