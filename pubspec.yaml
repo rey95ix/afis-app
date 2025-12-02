@@ -38,6 +38,16 @@ dependencies:
   equatable: ^2.0.7
   dartz: ^0.10.1
 
+  # HTTP Client
+  dio: ^5.4.0
+
+  # Storage
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.2.3
+
+  # Navigation
+  go_router: ^14.2.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
