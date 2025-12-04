@@ -6,7 +6,7 @@ import '../models/user_model.dart';
 
 /// Datasource remoto para autenticación
 abstract class AuthRemoteDataSource {
-  Future<LoginResponseModel> login(String usuario, String password);
+  Future<LoginResponseModel> login(String usuario, String password, {String? fcmToken});
   Future<void> forgotPassword(String email);
   Future<void> resetPassword(String token, String password);
   Future<UserModel> refreshToken();
@@ -17,14 +17,21 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final Dio _dio = DioClient.instance;
 
   @override
-  Future<LoginResponseModel> login(String usuario, String password) async {
+  Future<LoginResponseModel> login(String usuario, String password, {String? fcmToken}) async {
     try {
+      final data = <String, dynamic>{
+        'usuario': usuario,
+        'password': password,
+      };
+
+      // Solo enviar fcm_token si viene y no está vacío
+      if (fcmToken != null && fcmToken.isNotEmpty) {
+        data['fcm_token'] = fcmToken;
+      }
+
       final response = await _dio.post(
         ApiConfig.login,
-        data: {
-          'usuario': usuario,
-          'password': password,
-        },
+        data: data,
       );
 
       return LoginResponseModel.fromJson(response.data);

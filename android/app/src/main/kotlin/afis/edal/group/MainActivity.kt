@@ -1,4 +1,4 @@
-package com.example.afis_app
+package afis.edal.group
 
 import io.flutter.embedding.android.FlutterActivity
 

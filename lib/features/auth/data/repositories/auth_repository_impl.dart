@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import '../../../../core/network/dio_client.dart';
+import '../../../../core/services/notification_service.dart';
 import '../../../../core/storage/secure_storage.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -16,7 +17,14 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<String, User>> login(String usuario, String password) async {
     try {
-      final response = await _remoteDataSource.login(usuario, password);
+      // Obtener token FCM para notificaciones push
+      final fcmToken = NotificationService.instance.fcmToken;
+
+      final response = await _remoteDataSource.login(
+        usuario,
+        password,
+        fcmToken: fcmToken,
+      );
 
       if (response.status) {
         // Guardar token y usuario

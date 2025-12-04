@@ -227,13 +227,17 @@ class ProductoRemoteDataSourceImpl implements ProductoRemoteDataSource {
   @override
   Future<List<ProductoModel>> getProductos() async {
     final response = await _dio.get('/productos');
-    final List<dynamic> data = response.data['data'];
-    return data.map((json) => ProductoModel.fromJson(json)).toList();
+    // IMPORTANTE: Endpoints paginados tienen doble 'data'
+    // Estructura: { data: { data: [...], total, page, limit } }
+    final List<dynamic> items = response.data['data']['data'];
+    return items.map((json) => ProductoModel.fromJson(json)).toList();
   }
 
   @override
   Future<ProductoModel> getProductoById(int id) async {
     final response = await _dio.get('/productos/$id');
+    // Endpoints individuales tienen un solo 'data'
+    // Estructura: { data: {...} }
     return ProductoModel.fromJson(response.data['data']);
   }
 }
@@ -615,6 +619,40 @@ class AuthInterceptor extends Interceptor {
 }
 ```
 
+### Estructura de Respuestas del Backend (IMPORTANTE)
+
+El backend AFIS envuelve las respuestas en objetos `data`. **Esto puede generar multiples niveles de anidacion**:
+
+```dart
+// Respuesta tipica de un endpoint individual:
+{
+  "status": true,
+  "data": {
+    "id": 1,
+    "nombre": "Producto"
+  }
+}
+// Acceso: response.data['data']
+
+// Respuesta tipica de endpoints PAGINADOS (doble data):
+{
+  "status": true,
+  "data": {
+    "data": [           // <-- Lista de items dentro de otro data
+      {"id": 1, ...},
+      {"id": 2, ...}
+    ],
+    "total": 100,
+    "page": 1,
+    "limit": 10
+  }
+}
+// Acceso a items: response.data['data']['data']
+// Acceso a paginacion: response.data['data']['total']
+```
+
+**REGLA**: Siempre verificar la estructura de respuesta del endpoint con `print(response.data)` antes de implementar el parsing. Los endpoints paginados suelen tener estructura `{data: {data: [...], total, page}}`.
+
 ### Manejo de Errores con Either
 
 ```dart
@@ -908,15 +946,16 @@ dependencies:
 
 ---
 
-## Estructura de Features Pendientes
+## Estructura de Features
 
-### Features por Implementar
+### Estado de Features
 
 ```
 features/
-├── auth/          # COMPLETADO
+├── auth/          # COMPLETADO - Login, logout, cambio contrasena
+├── ordenes_ot/    # COMPLETADO - Salidas temporales OT (crear, listar, detalle, cancelar)
 ├── inventario/    # PENDIENTE - Gestion de productos y stock
-├── ordenes/       # PENDIENTE - Ordenes de trabajo
+├── ordenes/       # PENDIENTE - Ordenes de trabajo (Proximamente en UI)
 ├── clientes/      # PENDIENTE - Gestion de clientes
 ├── tickets/       # PENDIENTE - Sistema de tickets
 └── dashboard/     # PENDIENTE - Metricas y graficos

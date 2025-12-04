@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "849930191608",
+    "project_id": "afis-c1462",
+    "storage_bucket": "afis-c1462.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:849930191608:android:05f1730d10614729f3f10d",
+        "android_client_info": {
+          "package_name": "afis.edal.group"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCn1UOIcbIACZtCx4Z2bCo43JD6xnNguqE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
